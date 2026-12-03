@@ -1,12 +1,39 @@
-# Android / Gradle
+# Gradle files
 .gradle/
 build/
+.kotlin/
+
+# Local configuration file (sdk path, etc)
 local.properties
-*.apk
+
+# Log/OS Files
+*.log
+
+# Android Studio generated files and folders
+captures/
+.externalNativeBuild/
+.cxx/
 *.aab
-*.jks
-!menhera-widget-release.jks
+*.apk
+output-metadata.json
+
+# IntelliJ
 *.iml
 .idea/
-captures/
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
+
+# Keystore files（本项目固定签名密钥允许入库）
+*.jks
+*.keystore
+!menhera-widget-release.jks
+
+# Google Services (e.g. APIs or Firebase)
+google-services.json
+
+# Android Profiling
+*.hprof
+
+# OS
 .DS_Store
