@@ -9,6 +9,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.TypedValue;
+import android.view.View;
 import android.widget.RemoteViews;
 
 import java.text.SimpleDateFormat;
@@ -53,7 +55,7 @@ public abstract class MenheraBaseWidgetProvider extends AppWidgetProvider {
 
     // ---------------------------------------------------------------- 渲染
 
-    private void render(Context ctx, AppWidgetManager awm, int appWidgetId) {
+    protected void render(Context ctx, AppWidgetManager awm, int appWidgetId) {
         WidgetPrefs prefs = new WidgetPrefs(ctx);
         RemoteViews rv = new RemoteViews(ctx.getPackageName(), getLayoutId());
 
@@ -65,7 +67,7 @@ public abstract class MenheraBaseWidgetProvider extends AppWidgetProvider {
             String fmt = prefs.is24Hour() ? "HH:mm" : "h:mm";
             SimpleDateFormat sdf = new SimpleDateFormat(fmt, Locale.getDefault());
             String timeText = sdf.format(new Date());
-            rv.setViewVisibility(R.id.tv_time, RemoteViews.VISIBLE);
+            rv.setViewVisibility(R.id.tv_time, View.VISIBLE);
             rv.setTextViewText(R.id.tv_time, timeText);
 
             // 自适应时间字号：min(宽×24%, 高×30%)，钳制 [15, 64] dp
@@ -82,7 +84,7 @@ public abstract class MenheraBaseWidgetProvider extends AppWidgetProvider {
             int timeSize = Math.min(minW * 24 / 100, minH * 30 / 100);
             if (timeSize < 15) timeSize = 15;
             else if (timeSize > 64) timeSize = 64;
-            rv.setTextViewTextSize(R.id.tv_time, RemoteViews.COMPLEX_UNIT_DIP, timeSize);
+            rv.setTextViewTextSize(R.id.tv_time, TypedValue.COMPLEX_UNIT_DIP, timeSize);
 
             // 日期行：随时间字号缩放，且不得超过小组件宽度，钳制 [8, 18] dp
             int dateSize = timeSize * 34 / 100;
@@ -90,8 +92,8 @@ public abstract class MenheraBaseWidgetProvider extends AppWidgetProvider {
             if (dateSize > byWidth) dateSize = byWidth;
             if (dateSize < 8) dateSize = 8;
             else if (dateSize > 18) dateSize = 18;
-            rv.setTextViewTextSize(R.id.tv_date, RemoteViews.COMPLEX_UNIT_DIP, dateSize);
-            rv.setViewVisibility(R.id.tv_date, RemoteViews.VISIBLE);
+            rv.setTextViewTextSize(R.id.tv_date, TypedValue.COMPLEX_UNIT_DIP, dateSize);
+            rv.setViewVisibility(R.id.tv_date, View.VISIBLE);
 
             // 12/24 制式：时间行保持单行，两种 format 属性同步写
             rv.setCharSequence(R.id.tv_time, "setFormat12Hour", fmt);
@@ -114,13 +116,13 @@ public abstract class MenheraBaseWidgetProvider extends AppWidgetProvider {
                     ? 0xFF000000 : 0xFFFFFFFF;
             rv.setTextColor(R.id.tv_time, color);
         } else {
-            rv.setViewVisibility(R.id.box_time, RemoteViews.GONE);
+            rv.setViewVisibility(R.id.box_time, View.GONE);
         }
 
         // 齿轮编辑按钮：全局开关，默认隐藏
         WidgetPrefs global = new WidgetPrefs(ctx);
         rv.setViewVisibility(R.id.btn_edit, global.isEditButtonEnabled()
-                ? RemoteViews.VISIBLE : RemoteViews.GONE);
+                ? View.VISIBLE : View.GONE);
         rv.setOnClickPendingIntent(R.id.btn_edit, getEditPi(ctx, appWidgetId));
 
         // 点按表情图切换：NEXT 广播，带 appWidgetId
