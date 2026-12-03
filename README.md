@@ -1,3 +1,9 @@
+# 已被归档
+
+原作者明确表示将使用Kotlin重构，该版本失去了原有的作用。
+
+----------
+
 # MenheraWidget · Java 源码重建版
 
 七濑胡桃（Menhera-chan）桌面小组件的 **Java 源码工程**。对应原作者发布的 v3.0 (versionCode 23)，由 apktool 反编译工程逐类反推重建，行为与 v3.0 APK 对齐。
