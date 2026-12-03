@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="id" name="box_time" />
+    <item type="id" name="btn_cancel" />
+    <item type="id" name="btn_html" />
+    <item type="id" name="btn_ok" />
+    <item type="id" name="btn_raw" />
+    <item type="id" name="cb_cycle" />
+    <item type="id" name="cb_24h" />
+    <item type="id" name="cb_show_time" />
+    <item type="id" name="gv_expr" />
+    <item type="id" name="rb_black" />
+    <item type="id" name="rb_random" />
+    <item type="id" name="rb_seq" />
+    <item type="id" name="rb_white" />
+    <item type="id" name="rg_click" />
+    <item type="id" name="rg_color" />
+    <item type="id" name="row_time" />
+    <item type="id" name="sp_interval" />
+    <item type="id" name="tv_time" />
+    <item type="id" name="tv_date" />
+    <item type="id" name="tv_title" />
+    <item type="id" name="web_readme" />
+    <item type="id" name="widget_image" />
+    <item type="id" name="header_expr" />
+    <item type="id" name="header_fmt" />
+    <item type="id" name="header_cycle" />
+    <item type="id" name="header_click" />
+    <item type="id" name="btn_edit" />
+    <item type="id" name="cb_edit" />
+    <item type="id" name="tv_expr_empty" />
+    <item type="id" name="sheet_panel" />
+    <item type="id" name="sheet_handle" />
+</resources>

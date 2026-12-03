@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:fitsSystemWindows="true" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 面板上方 70%：透明区域，点按关闭面板 -->
+    <View android:clickable="true" android:onClick="onDimClick" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="0.55" />
+
+    <!-- 底部弹层面板：默认 45% 屏高，可通过手柄自由拖动调节（30% ~ 全屏） -->
+    <LinearLayout android:orientation="vertical" android:id="@id/sheet_panel" android:background="@drawable/bg_sheet_panel" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="0.45">
+        <FrameLayout android:id="@id/sheet_handle" android:clickable="true" android:layout_width="fill_parent" android:layout_height="24.0dip">
+            <View android:background="@drawable/bg_sheet_handle" android:layout_width="40.0dip" android:layout_height="4.0dip" android:layout_gravity="center_horizontal" android:layout_marginTop="10.0dip" />
+        </FrameLayout>
+
+        <ScrollView android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+            <LinearLayout android:orientation="vertical" android:paddingStart="18.0dip" android:paddingEnd="18.0dip" android:paddingTop="6.0dip" android:paddingBottom="2.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <View android:background="@drawable/ic_dot" android:layout_width="16.0dip" android:layout_height="16.0dip" />
+                    <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="#3A3040" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8.0dip" android:text="配置胡桃小组件" />
+                </LinearLayout>
+                <TextView android:textSize="12.0sp" android:textColor="#8A7A90" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="按住横条可调节此窗口大小，改完记得点确定^O^" />
+
+                <!-- 抽屉 1：选择表情（默认展开，表情区在最上方） -->
+                <LinearLayout android:orientation="vertical" android:background="@drawable/bg_card" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dip">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/header_expr" android:clickable="true" android:onClick="toggleDrawer" android:background="?android:attr/selectableItemBackground" android:padding="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#3A3040" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="选择表情" />
+                            <TextView android:textSize="11.0sp" android:textColor="#B08BA0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="上下滑动浏览 · 点按选中" />
+                        </LinearLayout>
+                        <TextView android:textSize="11.0sp" android:textColor="#B08BA0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8.0dip" android:text="收起" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="vertical" android:paddingStart="14.0dip" android:paddingEnd="14.0dip" android:paddingBottom="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <com.menhera.widget.ExpandGridView android:id="@id/gv_expr" android:layout_width="fill_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" android:scrollbars="none" android:horizontalSpacing="8.0dip" android:verticalSpacing="8.0dip" android:stretchMode="columnWidth" android:numColumns="3" />
+                        <TextView android:id="@id/tv_expr_empty" android:gravity="center" android:textSize="13.0sp" android:textColor="#B08BA0" android:paddingTop="16.0dip" android:paddingBottom="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:visibility="gone" android:text="暂无可选表情" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 编辑按钮开关：默认关闭，鸿蒙用户开启 -->
+                <LinearLayout android:orientation="vertical" android:background="@drawable/bg_card" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#3A3040" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="小组件编辑按钮" />
+                            <TextView android:textSize="11.0sp" android:textColor="#B08BA0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="开启后小组件右上角显示设置按钮，点击可直接修改小组件" />
+                            <TextView android:textSize="11.0sp" android:textColor="#C0396B" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="❗鸿蒙4.2用户请开启此项" />
+                        </LinearLayout>
+                        <Switch android:id="@id/cb_edit" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 抽屉 2：显示与格式（默认收起，仅「胡桃+时间」可见） -->
+                <LinearLayout android:orientation="vertical" android:id="@id/row_time" android:background="@drawable/bg_card" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/header_fmt" android:clickable="true" android:onClick="toggleDrawer" android:background="?android:attr/selectableItemBackground" android:padding="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#3A3040" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="显示与格式" />
+                            <TextView android:textSize="11.0sp" android:textColor="#B08BA0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="时间、文字颜色、12 / 24 小时制" />
+                        </LinearLayout>
+                        <TextView android:textSize="11.0sp" android:textColor="#B08BA0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8.0dip" android:text="展开" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="vertical" android:visibility="gone" android:paddingStart="14.0dip" android:paddingEnd="14.0dip" android:paddingBottom="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                            <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                                <TextView android:textSize="14.0sp" android:textColor="#3A3040" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="显示时间" />
+                                <TextView android:textSize="11.0sp" android:textColor="#B08BA0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="关闭后时间与日期一起隐藏" />
+                            </LinearLayout>
+                            <Switch android:id="@id/cb_show_time" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </LinearLayout>
+                        <View android:background="#F5E2EC" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="12.0dip" />
+                        <TextView android:textSize="12.0sp" android:textColor="#8A7A90" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="时间颜色（带阴影，任意壁纸可读）" />
+                        <RadioGroup android:orientation="horizontal" android:id="@id/rg_color" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip">
+                            <RadioButton android:id="@id/rb_white" style="@style/ChipRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="白字" />
+                            <RadioButton android:id="@id/rb_black" style="@style/ChipRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="黑字" />
+                        </RadioGroup>
+                        <View android:background="#F5E2EC" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="12.0dip" />
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip">
+                            <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                                <TextView android:textSize="14.0sp" android:textColor="#3A3040" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="24 小时制" />
+                                <TextView android:textSize="11.0sp" android:textColor="#B08BA0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="关闭后使用 12 小时制" />
+                            </LinearLayout>
+                            <Switch android:id="@id/cb_24h" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 抽屉 3：自动轮播 + 点击切换方式（默认收起） -->
+                <LinearLayout android:orientation="vertical" android:background="@drawable/bg_card" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/header_cycle" android:clickable="true" android:onClick="toggleDrawer" android:background="?android:attr/selectableItemBackground" android:padding="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#3A3040" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="自动轮播与点击方式" />
+                            <TextView android:textSize="11.0sp" android:textColor="#B08BA0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="开关、间隔与切换顺序 · 全局生效" />
+                        </LinearLayout>
+                        <TextView android:textSize="11.0sp" android:textColor="#B08BA0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8.0dip" android:text="展开" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="vertical" android:visibility="gone" android:paddingStart="14.0dip" android:paddingEnd="14.0dip" android:paddingBottom="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                            <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                                <TextView android:textSize="14.0sp" android:textColor="#3A3040" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="开启自动轮播" />
+                                <TextView android:textSize="11.0sp" android:textColor="#B08BA0" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="按设定间隔自动切换表情" />
+                            </LinearLayout>
+                            <Switch android:id="@id/cb_cycle" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip">
+                            <TextView android:textSize="13.0sp" android:textColor="#3A3040" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:text="轮播间隔" />
+                            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_spinner" android:paddingStart="10.0dip" android:paddingEnd="10.0dip" android:layout_width="wrap_content" android:layout_height="40.0dip">
+                                <EditText android:textSize="13.0sp" android:textColor="#3A3040" android:id="@id/sp_interval" android:background="@null" android:layout_width="72.0dip" android:layout_height="fill_parent" android:inputType="number" android:maxLength="4" android:singleLine="true" android:gravity="center" android:hint="1-1440" />
+                                <TextView android:textSize="13.0sp" android:textColor="#8A7A90" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4.0dip" android:text="分钟" />
+                            </LinearLayout>
+                        </LinearLayout>
+                        <View android:background="#F5E2EC" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="12.0dip" />
+                        <TextView android:textSize="12.0sp" android:textColor="#8A7A90" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="点击图片时的切换方式" />
+                        <RadioGroup android:orientation="horizontal" android:id="@id/rg_click" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip">
+                            <RadioButton android:id="@id/rb_seq" style="@style/ChipRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="顺序" />
+                            <RadioButton android:id="@id/rb_random" style="@style/ChipRadio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="随机" />
+                        </RadioGroup>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:paddingStart="18.0dip" android:paddingEnd="18.0dip" android:paddingBottom="10.0dip">
+            <Button android:textSize="15.0sp" android:id="@id/btn_cancel" android:background="@drawable/bg_btn_secondary" android:textColor="#6B5A68" android:stateListAnimator="@null" android:layout_width="0.0dip" android:layout_height="46.0dip" android:layout_weight="1.0" android:text="取消" />
+            <Button android:textSize="15.0sp" android:id="@id/btn_ok" android:background="@drawable/bg_btn_primary" android:textColor="#FFFFFF" android:stateListAnimator="@null" android:layout_width="0.0dip" android:layout_height="46.0dip" android:layout_weight="1.0" android:layout_marginStart="12.0dip" android:text="完成" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

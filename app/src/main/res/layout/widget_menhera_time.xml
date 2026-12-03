@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@android:color/transparent" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@android:color/transparent" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/box_time" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <TextClock android:textSize="33.0dip" android:textColor="#ffffffff" android:id="@id/tv_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="none" android:format24Hour="HH:mm" android:format12Hour="h:mm" android:shadowColor="#99000000" android:shadowDx="0.0" android:shadowDy="0.0" android:shadowRadius="3.0" />
+            <TextClock android:textSize="12.0dip" android:textColor="#ffbcbcbc" android:id="@id/tv_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="2.0dip" android:singleLine="true" android:ellipsize="none" android:format24Hour="yy 年 MM 月 dd 日" android:format12Hour="yy 年 MM 月 dd 日" android:shadowColor="#99000000" android:shadowDx="0.0" android:shadowDy="0.0" android:shadowRadius="2.0" />
+        </LinearLayout>
+        <ImageView android:id="@id/widget_image" android:layout_width="wrap_content" android:layout_height="wrap_content" android:scaleType="fitCenter" android:contentDescription="七濑胡桃" />
+    </LinearLayout>
+    <ImageView android:id="@id/btn_edit" android:src="@drawable/ic_edit" android:layout_width="26.0dip" android:layout_height="26.0dip" android:layout_gravity="top|right" android:scaleType="fitCenter" android:contentDescription="编辑" />
+</FrameLayout>

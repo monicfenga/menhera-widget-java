@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MenheraWidget" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#FF6FA5</item>
+        <item name="android:colorControlActivated">#FF6FA5</item>
+    </style>
+    <style name="Theme.MenheraWidget.Dialog" parent="@android:style/Theme.Material.Light.Dialog.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:windowMinWidthMajor">92%</item>
+        <item name="android:windowMinWidthMinor">92%</item>
+        <item name="android:colorAccent">#FF6FA5</item>
+        <item name="android:colorControlActivated">#FF6FA5</item>
+        <item name="android:colorControlNormal">#C9B8C2</item>
+        <item name="android:textColorPrimary">#3A3040</item>
+        <item name="android:textColorSecondary">#8A7A90</item>
+    </style>
+    <style name="Theme.MenheraWidget.Sheet" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.45</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowAnimationStyle">@style/SheetWindowAnim</item>
+        <item name="android:colorAccent">#FF6FA5</item>
+        <item name="android:colorControlActivated">#FF6FA5</item>
+        <item name="android:colorControlNormal">#C9B8C2</item>
+        <item name="android:textColorPrimary">#3A3040</item>
+        <item name="android:textColorSecondary">#8A7A90</item>
+    </style>
+    <style name="SheetWindowAnim">
+        <item name="android:activityOpenEnterAnimation">@anim/sheet_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/sheet_hold</item>
+        <item name="android:activityCloseEnterAnimation">@anim/sheet_hold</item>
+        <item name="android:activityCloseExitAnimation">@anim/sheet_out</item>
+    </style>
+    <style name="ChipRadio">
+        <item name="android:button">@null</item>
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:textColor">@drawable/bg_chip_text</item>
+        <item name="android:textSize">13.0sp</item>
+        <item name="android:paddingLeft">16.0dip</item>
+        <item name="android:paddingRight">16.0dip</item>
+        <item name="android:paddingTop">7.0dip</item>
+        <item name="android:paddingBottom">7.0dip</item>
+        <item name="android:layout_marginEnd">8.0dip</item>
+        <item name="android:gravity">center</item>
+    </style>
+</resources>

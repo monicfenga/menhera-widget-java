@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="#fffafbfd" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="#fffff0f5" android:layout_width="fill_parent" android:layout_height="56.0dip" android:paddingStart="16.0dip" android:paddingEnd="12.0dip" android:elevation="2.0dip">
+        <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="#ff2b2b33" android:id="@id/tv_title" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/readme_title" android:layout_weight="1.0" />
+        <Button android:textSize="13.0sp" android:id="@id/btn_html" android:paddingTop="6.0dip" android:paddingBottom="6.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="0.0dip" android:minHeight="0.0dip" android:text="@string/readme_tab_html" android:paddingStart="12.0dip" android:paddingEnd="12.0dip" />
+        <Button android:textSize="13.0sp" android:id="@id/btn_raw" android:paddingTop="6.0dip" android:paddingBottom="6.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="0.0dip" android:minHeight="0.0dip" android:text="@string/readme_tab_raw" android:paddingStart="12.0dip" android:paddingEnd="12.0dip" />
+    </LinearLayout>
+    <WebView android:id="@id/web_readme" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+</LinearLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">七濑胡桃</string>
+    <string name="readme_tab_html">说明</string>
+    <string name="readme_tab_raw">原始文件</string>
+    <string name="readme_title">七濑胡桃 · 使用说明</string>
+    <string name="widget_description">点击切换胡桃表情</string>
+    <string name="widget_plain_description">胡桃纯图（无时间）</string>
+    <string name="widget_time_description">胡桃+时间（白字）</string>
+</resources>

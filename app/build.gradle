@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.menhera.widget'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.menhera.widget'
+        minSdk 21
+        targetSdk 34
+        versionCode 23
+        versionName '3.0'
+    }
+
+    signingConfigs {
+        release {
+            // 与原优化版一致的固定签名，填入本机 keystore 路径后启用
+            // storeFile file('menhera-widget-release.jks')
+            // storePassword '****'
+            // keyAlias 'MENHERA'
+            // keyPassword '****'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+// 纯 widget 应用，无第三方依赖（与原包一致）
+dependencies {
+}
